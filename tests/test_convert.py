@@ -45,3 +45,10 @@ def test_cli(tmp_path, capsys):
     out = (tmp_path / "a.html").read_text(encoding="utf-8")
     assert "Ẹ káàárọ̀" in out and "--mine:1" in out
     assert main([str(tmp_path / "nope.md")]) == 1
+
+
+def test_never_overwrites_its_own_input(tmp_path):
+    src = tmp_path / "notes.html"
+    src.write_text("# Hi", encoding="utf-8")
+    assert main([str(src)]) == 1
+    assert src.read_text(encoding="utf-8") == "# Hi"

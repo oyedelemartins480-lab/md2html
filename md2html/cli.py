@@ -28,6 +28,10 @@ def main(argv: list[str] | None = None) -> int:
             page = convert(src.read_text(encoding="utf-8"), title=a.title, toc=a.toc, base=src.parent,
                            extra_css=a.css.read_text(encoding="utf-8") if a.css else "", missing=missing)
             out = a.out or src.with_suffix(".html")
+            if out.resolve() == src.resolve():
+                print(f"md2html: {src}: output would overwrite the input; choose another name with -o", file=sys.stderr)
+                failed = True
+                continue
             out.write_text(page, encoding="utf-8")
         except (OSError, UnicodeDecodeError) as err:
             print(f"md2html: {src}: {err}", file=sys.stderr)
